@@ -229,11 +229,12 @@ MIT License - feel free to use this project for learning and development.
 
 ## 👤 Author
 
-Aakash Tiwari
+Harsh Priyadarshi
 
 ## 📧 Contact
 
-Email: aakash.tiwari@example.com
+Email: harsh.priyadarshi@example.com
+GitHub: [HarshPriyadarshi18](https://github.com/HarshPriyadarshi18)
 
 ---
 

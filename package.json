@@ -19,14 +19,14 @@
     "bootstrap",
     "restapi"
   ],
-  "author": "Aakash Tiwari",
+  "author": "Harsh Priyadarshi",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/AakashTiwari789/ecommerce-platform.git"
+    "url": "https://github.com/HarshPriyadarshi18/E-Commerce-Web-Application.git"
   },
   "bugs": {
-    "url": "https://github.com/AakashTiwari789/ecommerce-platform/issues"
+    "url": "https://github.com/HarshPriyadarshi18/E-Commerce-Web-Application/issues"
   },
-  "homepage": "https://github.com/AakashTiwari789/ecommerce-platform#readme"
+  "homepage": "https://github.com/HarshPriyadarshi18/E-Commerce-Web-Application#readme"
 }
