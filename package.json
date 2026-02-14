@@ -1,0 +1,32 @@
+{
+  "name": "ecommerce-platform",
+  "version": "1.0.0",
+  "description": "Full-stack E-Commerce Platform with Node.js, Express, MongoDB, and Bootstrap",
+  "main": "backend/server.js",
+  "scripts": {
+    "install-all": "npm install && cd backend && npm install && cd .. && cd frontend && npm install",
+    "dev": "concurrently \"cd backend && npm start\" \"cd frontend && npm start\"",
+    "backend": "cd backend && npm start",
+    "frontend": "cd frontend && npm start",
+    "start": "node backend/server.js"
+  },
+  "keywords": [
+    "ecommerce",
+    "nodejs",
+    "express",
+    "mongodb",
+    "jwt",
+    "bootstrap",
+    "restapi"
+  ],
+  "author": "Aakash Tiwari",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/AakashTiwari789/ecommerce-platform.git"
+  },
+  "bugs": {
+    "url": "https://github.com/AakashTiwari789/ecommerce-platform/issues"
+  },
+  "homepage": "https://github.com/AakashTiwari789/ecommerce-platform#readme"
+}

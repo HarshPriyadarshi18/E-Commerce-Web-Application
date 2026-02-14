@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopHub - E-Commerce Platform</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html">
+                <span class="text-warning">Shop</span>Hub
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <input type="text" id="searchInput" class="form-control form-control-sm me-2" placeholder="Search products..." style="width: 250px;">
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" id="authBtn" onclick="toggleAuth()">Login</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link position-relative" href="#" onclick="toggleCart()">
+                            <i class="bi bi-cart3"></i> Cart
+                            <span id="cartCount" class="badge bg-warning text-dark position-absolute top-0 start-100 translate-middle">0</span>
+                        </a>
+                    </li>
+                    <li class="nav-item" id="profileNav" style="display:none;">
+                        <a class="nav-link" href="#" onclick="showProfile()">Profile</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container mt-5">
+        <!-- Auth Modal -->
+        <div id="authModal" class="modal" style="display:none;">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="authTitle">Login</h5>
+                        <button type="button" class="btn-close" onclick="toggleAuth()"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div id="loginForm">
+                            <input type="email" class="form-control mb-3" id="loginEmail" placeholder="Email">
+                            <input type="password" class="form-control mb-3" id="loginPassword" placeholder="Password">
+                            <button class="btn btn-dark w-100 mb-3" onclick="login()">Login</button>
+                            <p class="text-center">
+                                Don't have account? 
+                                <a href="#" onclick="switchToRegister()">Register</a>
+                            </p>
+                        </div>
+                        <div id="registerForm" style="display:none;">
+                            <input type="text" class="form-control mb-3" id="registerName" placeholder="Full Name">
+                            <input type="email" class="form-control mb-3" id="registerEmail" placeholder="Email">
+                            <input type="password" class="form-control mb-3" id="registerPassword" placeholder="Password">
+                            <button class="btn btn-dark w-100 mb-3" onclick="register()">Register</button>
+                            <p class="text-center">
+                                Already have account? 
+                                <a href="#" onclick="switchToLogin()">Login</a>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Products Section -->
+        <div class="row mb-5">
+            <div class="col-md-12">
+                <h2 class="mb-4">Featured Products</h2>
+                <div id="categoriesFilter" class="mb-4">
+                    <button class="btn btn-outline-dark btn-sm me-2" onclick="filterByCategory('')">All</button>
+                    <button class="btn btn-outline-dark btn-sm me-2" onclick="filterByCategory('Electronics')">Electronics</button>
+                    <button class="btn btn-outline-dark btn-sm me-2" onclick="filterByCategory('Fashion')">Fashion</button>
+                    <button class="btn btn-outline-dark btn-sm me-2" onclick="filterByCategory('Home')">Home</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="row" id="productsContainer">
+            <!-- Products will be loaded here -->
+        </div>
+
+        <!-- Cart Sidebar -->
+        <div id="cartSidebar" class="cart-sidebar" style="display:none;">
+            <div class="cart-header">
+                <h5>Shopping Cart</h5>
+                <button class="btn-close" onclick="toggleCart()"></button>
+            </div>
+            <div id="cartItems" class="cart-items">
+                <!-- Cart items will be loaded here -->
+            </div>
+            <div class="cart-footer">
+                <div class="mb-3">
+                    <strong>Total: Rs. <span id="cartTotal">0</span></strong>
+                </div>
+                <button class="btn btn-dark w-100 mb-2" onclick="checkout()">Checkout</button>
+                <button class="btn btn-outline-dark w-100" onclick="toggleCart()">Continue Shopping</button>
+            </div>
+        </div>
+
+        <!-- Checkout Modal -->
+        <div id="checkoutModal" class="modal" style="display:none;">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title">Checkout</h5>
+                        <button type="button" class="btn-close" onclick="closeCheckout()"></button>
+                    </div>
+                    <div class="modal-body">
+                        <input type="text" class="form-control mb-3" id="shippingAddress" placeholder="Shipping Address">
+                        <select class="form-control mb-3" id="paymentMethod">
+                            <option value="COD">Cash on Delivery</option>
+                            <option value="Credit Card">Credit Card</option>
+                            <option value="Debit Card">Debit Card</option>
+                        </select>
+                        <div id="orderSummary" class="mb-3">
+                            <!-- Order summary will be displayed here -->
+                        </div>
+                        <button class="btn btn-success w-100" onclick="placeOrder()">Place Order</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Profile Section -->
+    <div id="profileSection" style="display:none;" class="container mt-5 mb-5">
+        <div class="row">
+            <div class="col-md-8">
+                <h3>My Profile</h3>
+                <div class="card">
+                    <div class="card-body">
+                        <p><strong>Name:</strong> <span id="profileName"></span></p>
+                        <p><strong>Email:</strong> <span id="profileEmail"></span></p>
+                        <p><strong>Phone:</strong> <span id="profilePhone">-</span></p>
+                        <p><strong>Address:</strong> <span id="profileAddress">-</span></p>
+                        <button class="btn btn-primary me-2" onclick="editProfile()">Edit Profile</button>
+                        <button class="btn btn-danger" onclick="logout()">Logout</button>
+                    </div>
+                </div>
+
+                <h4 class="mt-5">My Orders</h4>
+                <div id="ordersContainer">
+                    <!-- Orders will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white mt-5 py-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4">
+                    <h5>About ShopHub</h5>
+                    <p>Your favorite online shopping destination with best quality products and great prices.</p>
+                </div>
+                <div class="col-md-4">
+                    <h5>Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="text-white-50">Home</a></li>
+                        <li><a href="#" class="text-white-50">Products</a></li>
+                        <li><a href="#" class="text-white-50">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4">
+                    <h5>Contact Us</h5>
+                    <p>Email: info@shophub.com<br>Phone: +91 7892456123</p>
+                </div>
+            </div>
+            <hr>
+            <p class="text-center mb-0">&copy; 2024 ShopHub. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
